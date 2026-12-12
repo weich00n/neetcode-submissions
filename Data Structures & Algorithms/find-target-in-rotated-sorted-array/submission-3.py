@@ -1,33 +1,31 @@
 class Solution:
     def search(self, nums: List[int], target: int) -> int:
-        l = 0
-        r = len(nums) - 1
+        l,r = 0, len(nums) - 1
 
-        #find the min then split into two arrays to binary search from
-
+        # find the lowest element
         while l < r:
-            mid = (l+r) // 2
+            mid = (l + r) // 2
 
-            if nums[mid] > nums[-1]:
-                l = mid + 1
-            else:
+            if nums[mid] <= nums[r]:
                 r = mid
+            else:
+                l = mid + 1
         
-        #check which partition target is in
-        if nums[l] <= target <= nums[-1]:
+        if nums[l] <= target <= nums[len(nums) - 1]:
+            l = l
             r = len(nums) - 1
         else:
             r = l - 1
             l = 0
         
         while l < r:
-            mid = (l+r) // 2
+            mid = (l +r) // 2
 
-            if nums[mid] < target:
+            if target > nums[mid]:
                 l = mid + 1
             else:
                 r = mid
         
         return l if nums[l] == target else -1
-            
-        
+
+
